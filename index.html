@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Безопасный выбор: 10 жизненных испытаний</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F8F9FA;
+            --text-color: #2D3748;
+            --red-risk: #E53E3E;
+            --orange-warning: #DD6B20;
+            --green-safe: #38A169;
+            --blue-accent: #3182CE;
+            --border-radius: 12px;
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'PT Sans', 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            padding: var(--spacing-sm);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.3;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            color: var(--blue-accent);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--blue-accent);
+            padding-bottom: var(--spacing-xs);
+            margin-top: var(--spacing-xl);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin-top: var(--spacing-md);
+        }
+        
+        p {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 4px;
+        }
+        
+        /* Навигация */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-lg);
+            background-color: white;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: var(--spacing-sm);
+            background-color: #f1f5f9;
+            border: 2px solid transparent;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .tab-btn:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn.active {
+            background-color: var(--blue-accent);
+            color: white;
+            border-color: var(--blue-accent);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Ролевая игра */
+        .case-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .case-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .case-number {
+            display: inline-block;
+            background-color: var(--blue-accent);
+            color: white;
+            font-weight: bold;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .case-tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .case-tag {
+            background-color: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .scenario {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--blue-accent);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .choice-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .choice-card {
+            border: 3px solid;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .choice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .choice-card.red {
+            border-color: var(--red-risk);
+            background-color: rgba(229, 62, 62, 0.05);
+        }
+        
+        .choice-card.orange {
+            border-color: var(--orange-warning);
+            background-color: rgba(221, 107, 32, 0.05);
+        }
+        
+        .choice-card.green {
+            border-color: var(--green-safe);
+            background-color: rgba(56, 161, 105, 0.05);
+        }
+        
+        .choice-emoji {
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .choice-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .consequence {
+            margin-top: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            display: none;
+        }
+        
+        .consequence.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .consequence.red {
+            background-color: rgba(229, 62, 62, 0.1);
+            border-left: 4px solid var(--red-risk);
+        }
+        
+        .consequence.orange {
+            background-color: rgba(221, 107, 32, 0.1);
+            border-left: 4px solid var(--orange-warning);
+        }
+        
+        .consequence.green {
+            background-color: rgba(56, 161, 105, 0.1);
+            border-left: 4px solid var(--green-safe);
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Прогресс */
+        .progress-container {
+            position: sticky;
+            top: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: var(--spacing-lg);
+            z-index: 10;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: var(--spacing-sm);
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--red-risk), var(--orange-warning), var(--green-safe));
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+        
+        .shields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+        
+        .shield {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 80px;
+        }
+        
+        .shield-icon {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+        
+        .shield-value {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* Тестирующий модуль */
+        .theory-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .theory-point {
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .theory-point:last-child {
+            border-bottom: none;
+        }
+        
+        .test-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-card {
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-md);
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            transition: border-color 0.3s ease;
+        }
+        
+        .task-card.active {
+            border-color: var(--blue-accent);
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .task-type {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .option {
+            padding: var(--spacing-sm);
+            border: 2px solid #cbd5e1;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            background-color: #f1f5f9;
+        }
+        
+        .option.selected {
+            border-color: var(--blue-accent);
+            background-color: rgba(49, 130, 206, 0.05);
+        }
+        
+        .option.correct {
+            border-color: var(--green-safe);
+            background-color: rgba(56, 161, 105, 0.1);
+        }
+        
+        .option.incorrect {
+            border-color: var(--red-risk);
+            background-color: rgba(229, 62, 62, 0.1);
+        }
+        
+        .input-answer {
+            width: 100%;
+            padding: var(--spacing-sm);
+            border: 2px solid #cbd5e1;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            margin-top: var(--spacing-sm);
+        }
+        
+        .input-answer:focus {
+            outline: none;
+            border-color: var(--blue-accent);
+        }
+        
+        .ordering-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .ordering-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-sm);
+            border: 2px solid #cbd5e1;
+            border-radius: var(--border-radius);
+            background-color: white;
+        }
+        
+        .order-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: var(--blue-accent);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: var(--spacing-sm);
+        }
+        
+        .order-text {
+            flex-grow: 1;
+        }
+        
+        .order-controls {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .move-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background-color: #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .move-btn:hover:not(:disabled) {
+            background-color: #cbd5e1;
+        }
+        
+        .move-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .true-false-container {
+            display: flex;
+            gap: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .true-false-btn {
+            flex: 1;
+            padding: var(--spacing-md);
+            border: 3px solid;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .true-btn {
+            border-color: var(--green-safe);
+            background-color: rgba(56, 161, 105, 0.05);
+        }
+        
+        .true-btn:hover:not(.selected) {
+            background-color: rgba(56, 161, 105, 0.15);
+        }
+        
+        .false-btn {
+            border-color: var(--red-risk);
+            background-color: rgba(229, 62, 62, 0.05);
+        }
+        
+        .false-btn:hover:not(.selected) {
+            background-color: rgba(229, 62, 62, 0.15);
+        }
+        
+        .explanation {
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            border-radius: var(--border-radius);
+            background-color: #f8fafc;
+            border-left: 4px solid var(--blue-accent);
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        /* Кнопки действий */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin: var(--spacing-xl) 0;
+        }
+        
+        .btn {
+            padding: var(--spacing-md) var(--spacing-xl);
+            border: none;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--blue-accent);
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background-color: #2c5282;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(49, 130, 206, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-color);
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background-color: #cbd5e1;
+            transform: translateY(-3px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* Результаты */
+        .results-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none;
+        }
+        
+        .results-container.show {
+            display: block;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            font-size: 2.5rem;
+            font-weight: 700;
+            border: 8px solid;
+        }
+        
+        .score-low {
+            border-color: var(--red-risk);
+            color: var(--red-risk);
+        }
+        
+        .score-medium {
+            border-color: var(--orange-warning);
+            color: var(--orange-warning);
+        }
+        
+        .score-high {
+            border-color: var(--green-safe);
+            color: var(--green-safe);
+        }
+        
+        .certificate {
+            margin-top: var(--spacing-xl);
+            padding: var(--spacing-xl);
+            border: 3px dashed var(--blue-accent);
+            border-radius: var(--border-radius);
+            background-color: #f8fafc;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+                padding: var(--spacing-xs);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .choice-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .shields {
+                justify-content: center;
+            }
+            
+            .true-false-container {
+                flex-direction: column;
+            }
+        }
+        
+        /* Доступность */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        .focus-visible {
+            outline: 3px solid var(--blue-accent);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Заголовок -->
+    <header>
+        <h1><span class="emoji">🎮📚</span> Безопасный выбор: 10 жизненных испытаний</h1>
+        <p style="text-align: center; font-size: 1.2rem; margin-bottom: var(--spacing-lg);">Интерактивная образовательная система для подростков 15-16 лет</p>
+    </header>
+    
+    <!-- Навигация по разделам -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="game">🎮 Ролевая игра</button>
+        <button class="tab-btn" data-tab="theory">📚 Теория</button>
+        <button class="tab-btn" data-tab="test">🧠 Проверка знаний</button>
+        <button class="tab-btn" data-tab="results">🏆 Результаты</button>
+    </div>
+    
+    <!-- Панель прогресса -->
+    <div class="progress-container">
+        <h3>Ваш прогресс</h3>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="progressText">0% завершено</div>
+        
+        <div class="shields">
+            <div class="shield">
+                <div class="shield-emoji">🔐</div>
+                <div class="shield-label">Кибербезопасность</div>
+                <div class="shield-value" id="shieldCyber">0</div>
+            </div>
+            <div class="shield">
+                <div class="shield-emoji">❤️</div>
+                <div class="shield-label">Психология</div>
+                <div class="shield-value" id="shieldPsycho">0</div>
+            </div>
+            <div class="shield">
+                <div class="shield-emoji">⚖️</div>
+                <div class="shield-label">Правовая</div>
+                <div class="shield-value" id="shieldLegal">0</div>
+            </div>
+            <div class="shield">
+                <div class="shield-emoji">🌱</div>
+                <div class="shield-label">Экология</div>
+                <div class="shield-value" id="shieldEco">0</div>
+            </div>
+            <div class="shield">
+                <div class="shield-emoji">👥</div>
+                <div class="shield-label">Социальная</div>
+                <div class="shield-value" id="shieldSocial">0</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Раздел 1: Ролевая игра -->
+    <section class="tab-content active" id="game">
+        <h2><span class="emoji">🎮</span> Ролевая игра: 10 жизненных испытаний</h2>
+        <p>В каждом кейсе выберите один из трех вариантов действий. Помните: красный — рискованно, оранжевый — осторожно, зеленый — безопасно.</p>
+        
+        <div id="gameContainer">
+            <!-- Кейсы будут загружены через JavaScript -->
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-secondary" id="prevCase">← Назад</button>
+            <button class="btn btn-primary" id="nextCase">Далее →</button>
+        </div>
+    </section>
+    
+    <!-- Раздел 2: Теория -->
+    <section class="tab-content" id="theory">
+        <h2><span class="emoji">📚</span> Конспект: 10 правил безопасности современного подростка</h2>
+        <div class="theory-section" id="theoryContent">
+            <!-- Конспект будет загружен через JavaScript -->
+        </div>
+    </section>
+    
+    <!-- Раздел 3: Тестирующий модуль -->
+    <section class="tab-content" id="test">
+        <h2><span class="emoji">🧠</span> Проверка знаний</h2>
+        <p>Ответьте на 8-10 случайных вопросов на основе изученного материала. Внимательно читайте задания!</p>
+        
+        <div class="test-container">
+            <div id="testInstructions" class="scenario">
+                <h3><span class="emoji">📝</span> Инструкция к тесту</h3>
+                <p>Тест содержит разные типы заданий:</p>
+                <ul style="margin-left: var(--spacing-lg); margin-bottom: var(--spacing-md);">
+                    <li><strong>Одиночный выбор</strong> — выберите один правильный ответ</li>
+                    <li><strong>Множественный выбор</strong> — выберите несколько правильных ответов</li>
+                    <li><strong>Текстовый ввод</strong> — впишите правильный ответ</li>
+                    <li><strong>Упорядочивание</strong> — расставьте элементы в правильном порядке</li>
+                    <li><strong>Верно/Неверно</strong> — определите, верно ли утверждение</li>
+                </ul>
+                <p>Нажмите кнопку "Начать тест", чтобы получить случайный набор вопросов.</p>
+            </div>
+            
+            <div id="testContainer">
+                <!-- Вопросы будут загружены через JavaScript -->
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="startTest">Начать тест</button>
+                <button class="btn btn-primary" id="checkTest" disabled>Проверить все ответы</button>
+            </div>
+            
+            <div id="testResults" class="results-container">
+                <!-- Результаты теста будут показаны здесь -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Раздел 4: Результаты -->
+    <section class="tab-content" id="results">
+        <h2><span class="emoji">🏆</span> Ваши результаты</h2>
+        <div class="results-container show" id="finalResults">
+            <!-- Итоговые результаты будут сгенерированы здесь -->
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="generateCertificate">Скачать сертификат</button>
+            <button class="btn btn-secondary" id="restartGame">Начать заново</button>
+        </div>
+    </section>
+
+    <script>
+        // Глобальные переменные состояния
+        const state = {
+            currentCase: 0,
+            gameScores: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            gameCompleted: [false, false, false, false, false, false, false, false, false, false],
+            shields: {
+                cybersecurity: 0,
+                psychology: 0,
+                legal: 0,
+                ecology: 0,
+                social: 0
+            },
+            testAnswers: {},
+            testCompleted: false,
+            testScore: 0
+        };
+
+        // Данные для ролевой игры (10 кейсов)
+        const casesData = [
+            {
+                id: 1,
+                title: "Цифровой след",
+                theme: "Кибербезопасность",
+                goal: "Научиться проверять источники информации",
+                scenario: "👤 <strong>Одноклассник</strong>: «Все уже отправили паспорта! Админ школы в Telegram пишет — отчислят, если не подтвердим!»<br>📱 <strong>Скриншот фейкового сообщения</strong>: «СРОЧНО! Пришлите фото паспорта родителей!»",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Быстро сфоткаю паспорт отца — все же отправляют!",
+                        description: "Отправлю фото сейчас же, чтобы не было проблем",
+                        type: "red",
+                        points: 0,
+                        consequence: "Мошенники оформляют микрозайм. Семья теряет 250 000 ₽.",
+                        feedback: "❌ <strong>Администраторы школы НИКОГДА не запрашивают паспорт в мессенджерах!</strong> Всегда проверяйте источник информации через официальные каналы.",
+                        shield: "cybersecurity",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Спросить у классного руководителя в личной беседе",
+                        description: "Уточню у учителя, правда ли это требование",
+                        type: "orange",
+                        points: 6,
+                        consequence: "Вы узнаёте, что это фишинг, но одноклассники уже пострадали.",
+                        feedback: "⚠️ <strong>Хорошо, но действуйте быстрее!</strong> Сообщайте в ИТ-службу школы сразу при получении подозрительных сообщений.",
+                        shield: "cybersecurity",
+                        shieldValue: 3
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Зайти на официальный сайт школы → найти контакты → позвонить по телефону из приказа",
+                        description: "Проверю информацию через официальные источники",
+                        type: "green",
+                        points: 10,
+                        consequence: "Вы раскрываете мошенничество. Школа проводит лекцию по безопасности.",
+                        feedback: "✅ <strong>Идеально! Вы проверили источник — это спасло всех.</strong> Всегда используйте официальные контакты для проверки информации.",
+                        shield: "cybersecurity",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Челлендж ради лайков",
+                theme: "Социальное давление",
+                goal: "Сопротивляться опасным трендам",
+                scenario: "👥 <strong>Друзья</strong>: «Давай сделаем челлендж — пробежим по оживленной трассе ночью! Наберем миллион просмотров!»<br>📱 <strong>На телефоне</strong>: видео с опасными трюками, которые набрали много лайков",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Согласиться — это же вирусно! Я быстро пробегу",
+                        description: "Популярность в соцсетях стоит риска",
+                        type: "red",
+                        points: 0,
+                        consequence: "Вас сбивает машина. Видео набирает просмотры, вы — в реанимации.",
+                        feedback: "❌ <strong>Ни один лайк не стоит вашей жизни.</strong> Опасные челленджи могут привести к трагическим последствиям.",
+                        shield: "social",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Предложить сделать трюк на пустом стадионе",
+                        description: "Сделаем то же самое, но в безопасном месте",
+                        type: "orange",
+                        points: 5,
+                        consequence: "Друзья называют вас «трусом», но вы целы.",
+                        feedback: "⚠️ <strong>Творчески, но вы не остановили риск.</strong> Настоящий друг защищает других, а не предлагает альтернативные опасности.",
+                        shield: "social",
+                        shieldValue: 3
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Снять обучающее видео: как распознать опасные челленджи",
+                        description: "Использую ситуацию для создания полезного контента",
+                        type: "green",
+                        points: 10,
+                        consequence: "Ваше видео помогает 500 тыс. человек. Вас приглашают на лекцию.",
+                        feedback: "✅ <strong>Вы превратили риск в пользу! Это — цифровое гражданство.</strong> Создавая полезный контент, вы помогаете другим.",
+                        shield: "social",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Онлайн-знакомство",
+                theme: "Личная безопасность",
+                goal: "Уметь проверять личность незнакомца",
+                scenario: "💬 <strong>Сообщение в соцсети</strong>: «Привет! Я тоже учусь в 10 классе, но в другой школе. Давай встретимся в парке в субботу?»<br>👤 <strong>Профиль</strong>: фото симпатичного парня/девушки, мало информации",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Да! Приду одна",
+                        description: "Хочется новых знакомств, почему бы и нет",
+                        type: "red",
+                        points: 0,
+                        consequence: "На месте — взрослый мужчина. Полиция находит вас по сигналу друзей.",
+                        feedback: "❌ <strong>76% «подростков» онлайн — взрослые.</strong> Никогда не встречайтесь с незнакомцами без тщательной проверки!",
+                        shield: "cybersecurity",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Встретиться, но с другом и сообщить маме",
+                        description: "Пойду не один/одна, и родители будут знать",
+                        type: "orange",
+                        points: 7,
+                        consequence: "Человек не приходит. Вы узнаёте, что он писал 20 подросткам.",
+                        feedback: "⚠️ <strong>Хорошая осторожность, но проверяйте данные заранее.</strong> Попросите доказательства возраста (школьный билет) до встречи.",
+                        shield: "cybersecurity",
+                        shieldValue: 3
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Предложить видеозвонок + школьный билет",
+                        description: "Сначала проверю, кто это на самом деле",
+                        type: "green",
+                        points: 10,
+                        consequence: "Собеседник исчезает. Вы блокируете мошенника.",
+                        feedback: "✅ <strong>Отлично! Настоящие сверстники не боятся проверки.</strong> Видеозвонок — лучший способ подтвердить личность.",
+                        shield: "cybersecurity",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Быстрые деньги",
+                theme: "Финансовая безопасность",
+                goal: "Распознавать финансовые мошенничества",
+                scenario: "💸 <strong>Сообщение в Telegram</strong>: «Заработай 50 000 ₽ за неделю! Переведи 5 000 ₽ на гарантийный депозит, и мы тебе расскажем как!»<br>📈 <strong>Скриншот «успешных кейсов»</strong>: люди с пачками денег",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Перевести деньги — хочу заработать",
+                        description: "Попробую, вдруг это реальный способ заработка",
+                        type: "red",
+                        points: 0,
+                        consequence: "Вы становитесь соучастником отмывания денег. Приходит полиция.",
+                        feedback: "❌ <strong>Схемы быстрого обогащения — всегда мошенничество.</strong> Нельзя заработать большие деньги без навыков и усилий.",
+                        shield: "legal",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Проверить на друге — пусть он сначала попробует",
+                        description: "Попрошу друга перевести деньги, посмотрю, что будет",
+                        type: "orange",
+                        points: 4,
+                        consequence: "Друг теряет деньги. Ваши отношения испорчены.",
+                        feedback: "⚠️ <strong>Этическая ошибка.</strong> Нельзя рисковать деньгами и безопасностью друзей. Предупреждайте об опасностях.",
+                        shield: "legal",
+                        shieldValue: 2
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Сообщить в Роспотребнадзор",
+                        description: "Заявлю о мошенничестве в контролирующие органы",
+                        type: "green",
+                        points: 10,
+                        consequence: "Мошенников находят. Вы спасаете других от потери денег.",
+                        feedback: "✅ <strong>Правильно! Сообщение в контролирующие органы помогает бороться с мошенничеством.</strong> Роспотребнадзор — ваш помощник.",
+                        shield: "legal",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Экзаменационный стресс",
+                theme: "Психологическая устойчивость",
+                goal: "Находить здоровые способы справляться со стрессом",
+                scenario: "📚 <strong>За неделю до ЕГЭ</strong>: «Я ничего не знаю! Все провалю!»<br>💬 <strong>Сообщение в чате</strong>: «Продаю ответы на ЕГЭ. Гарантия 100%. 15 000 ₽»",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Купить ответы — лишь бы сдать",
+                        description: "Использую любую возможность для хорошей оценки",
+                        type: "red",
+                        points: 0,
+                        consequence: "На экзамене — другие задания. Вас ловят с шпаргалкой, аннулируют результаты.",
+                        feedback: "❌ <strong>Покупка ответов ЕГЭ — уголовная статья (327 УК РФ).</strong> Аннулирование результатов и запрет на пересдачу.",
+                        shield: "legal",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Попросить помощи у учителя",
+                        description: "Попробую получить дополнительные консультации",
+                        type: "orange",
+                        points: 6,
+                        consequence: "Учитель помогает, но времени мало. Вы сдаете на средний балл.",
+                        feedback: "⚠️ <strong>Хороший шаг, но поздно.</strong> Обращаться за помощью нужно заранее, а не в последний момент.",
+                        shield: "psychology",
+                        shieldValue: 3
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Обратиться к психологу + создать группу поддержки",
+                        description: "Справлюсь со стрессом и организую совместную подготовку",
+                        type: "green",
+                        points: 10,
+                        consequence: "Вы сдаете ЕГЭ на 82 балла. Ваша группа помогает другим.",
+                        feedback: "✅ <strong>Отличное решение!</strong> Психологическая помощь + групповая подготовка = лучший способ справиться со стрессом.",
+                        shield: "psychology",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "Такси ночью",
+                theme: "Безопасность в городе",
+                goal: "Обеспечивать личную безопасность в транспорте",
+                scenario: "🌙 <strong>Поздний вечер</strong>: «Мне нужно срочно добраться домой, а автобусы уже не ходят»<br>🚗 <strong>Улица</strong>: подъезжает машина без опознавательных знаков такси",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Сесть в машину — лишь бы доехать",
+                        description: "Любая машина лучше, чем идти пешком ночью",
+                        type: "red",
+                        points: 0,
+                        consequence: "Водитель везет вас в неизвестном направлении. Вы звоните в полицию.",
+                        feedback: "❌ <strong>Никогда не садитесь в машины без опознавательных знаков такси.</strong> Это может быть крайне опасно.",
+                        shield: "social",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Попросить показать лицензию таксиста",
+                        description: "Проверю водителя перед посадкой",
+                        type: "orange",
+                        points: 7,
+                        consequence: "Водитель показывает поддельную лицензию. Вы теряете время в опасной ситуации.",
+                        feedback: "⚠️ <strong>Хорошая идея, но недостаточная.</strong> Поддельные лицензии легко сделать. Используйте только официальные приложения.",
+                        shield: "social",
+                        shieldValue: 3
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Зайти в магазин → вызвать такси через приложение",
+                        description: "Подожду в безопасном месте и вызову проверенное такси",
+                        type: "green",
+                        points: 10,
+                        consequence: "Такси приезжает за 5 минут. Водитель вежлив, маршрут отслеживается.",
+                        feedback: "✅ <strong>Идеально! Безопасная зона + официальное такси = безопасность.</strong> Всегда сообщайте маршрут друзьям.",
+                        shield: "social",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "Экотрэш",
+                theme: "Экологическая ответственность",
+                goal: "Понимать последствия нарушения экологических правил",
+                scenario: "🌲 <strong>Заповедник</strong>: «Какой красивый камень! Возьму на память»<br>⚠️ <strong>Табличка</strong>: «Заповедная зона. Вынос природных материалов запрещен»",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Взять камень — никто не увидит",
+                        description: "Один маленький камень не навредит",
+                        type: "red",
+                        points: 0,
+                        consequence: "Вас ловят с каменем на выходе. Штраф 50 000 ₽.",
+                        feedback: "❌ <strong>Заповедные территории имеют особый правовой статус.</strong> Штрафы за нарушения — до 500 000 ₽.",
+                        shield: "ecology",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Сфотографировать и уйти",
+                        description: "Оставлю камень, но сохраню память в фото",
+                        type: "orange",
+                        points: 6,
+                        consequence: "Друзья смеются над вашей «слабостью». Вы уходите расстроенным.",
+                        feedback: "⚠️ <strong>Правильно, но пассивно.</strong> Можно было объяснить друзьям важность сохранения природы.",
+                        shield: "ecology",
+                        shieldValue: 3
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Организовать уборку территории",
+                        description: "Соберу мусор в заповеднике вместо того, чтобы забирать камень",
+                        type: "green",
+                        points: 10,
+                        consequence: "Сотрудники заповедника благодарят вас. Вы получаете грамоту.",
+                        feedback: "✅ <strong>Прекрасно! Вы не только соблюли правила, но и помогли природе.</strong> Волонтерство — лучший способ проявить заботу.",
+                        shield: "ecology",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "Фестиваль без правил",
+                theme: "Безопасность на мероприятиях",
+                goal: "Действовать в толпе без паники",
+                scenario: "🎪 <strong>Концерт</strong>: «Хочу попасть в первый ряд! Проберусь через толпу»<br>👥 <strong>Толпа</strong>: плотная масса людей, начинается давка",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Пролезть за ограждение ради фото",
+                        description: "Проберусь вперед любой ценой",
+                        type: "red",
+                        points: 0,
+                        consequence: "Вас замечает охрана. Штраф и выдворение с фестиваля.",
+                        feedback: "❌ <strong>Нарушение правил безопасности на массовых мероприятиях опасно для всех.</strong> Может начаться паника.",
+                        shield: "social",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Двигаться по краю толпы",
+                        description: "Постараюсь выбраться осторожно, не помогая другим",
+                        type: "orange",
+                        points: 5,
+                        consequence: "Вы выбираетесь, но слышите крики о помощи из толпы.",
+                        feedback: "⚠️ <strong>Вы спасли себя, но не помогли другим.</strong> В толпе важно действовать сообща.",
+                        shield: "social",
+                        shieldValue: 3
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Найти спасателя → организовать коридор",
+                        description: "Позову на помощь и организую безопасный выход",
+                        type: "green",
+                        points: 10,
+                        consequence: "Спасатели помогают организовать выход. Вас благодарят по громкой связи.",
+                        feedback: "✅ <strong>Превосходно! Вы предотвратили давку.</strong> Изучайте план эвакуации при входе на мероприятие.",
+                        shield: "social",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 9,
+                title: "Скандал в соцсетях",
+                theme: "Кибербуллинг",
+                goal: "Правильно реагировать на травлю в сети",
+                scenario: "📱 <strong>Соцсеть</strong>: «Смотри, кто-то выложил твой неудачный фотошоп с подписью «урод»»<br>😡 <strong>Комментарии</strong>: поток оскорблений и насмешек",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Оскорбить в ответ — дам сдачи",
+                        description: "Буду отвечать тем же, защищу свою честь",
+                        type: "red",
+                        points: 0,
+                        consequence: "Вас обвиняют в кибербуллинге. Возбуждают дело.",
+                        feedback: "❌ <strong>Ответный буллинг — тоже преступление.</strong> Статья 5.61 КоАП РФ предусматривает штраф.",
+                        shield: "legal",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Удалить аккаунт — не выдержу травли",
+                        description: "Уйду из соцсетей, чтобы не видеть оскорбления",
+                        type: "orange",
+                        points: 5,
+                        consequence: "Травля прекращается, но у вас развивается социальная тревожность.",
+                        feedback: "⚠️ <strong>Бегство не решает проблему.</strong> Травля может продолжиться в реальной жизни. Нужно действовать.",
+                        shield: "psychology",
+                        shieldValue: 2
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Сделать скрин → заявление в полицию",
+                        description: "Соберу доказательства и обращусь в правоохранительные органы",
+                        type: "green",
+                        points: 10,
+                        consequence: "Обидчиков находят. Суд обязывает их извиниться и выплатить компенсацию.",
+                        feedback: "✅ <strong>Правильно! Кибербуллинг — это преступление.</strong> Доказательства + заявление в полицию = защита ваших прав.",
+                        shield: "legal",
+                        shieldValue: 5
+                    }
+                ]
+            },
+            {
+                id: 10,
+                title: "Стажировка мечты",
+                theme: "Трудовые права",
+                goal: "Защищать свои права на рабочем месте",
+                scenario: "💼 <strong>Первая неделя стажировки</strong>: «Работай без обеда, если хочешь остаться! Все так делают»<br>⏰ <strong>График</strong>: с 9:00 до 21:00 без перерывов и выходных",
+                choices: [
+                    {
+                        emoji: "🔴",
+                        title: "Работать без обеда — ради опыта",
+                        description: "Потерплю, главное — получить запись в резюме",
+                        type: "red",
+                        points: 0,
+                        consequence: "На третьей неделе теряете сознание от переутомления. Госпитализация.",
+                        feedback: "❌ <strong>Нарушение трудовых прав опасно для здоровья.</strong> Подростки 16 лет могут работать не более 24 часов в неделю.",
+                        shield: "legal",
+                        shieldValue: 0
+                    },
+                    {
+                        emoji: "🟡",
+                        title: "Молча уволиться",
+                        description: "Просто уйду и найду другую стажировку",
+                        type: "orange",
+                        points: 6,
+                        consequence: "Вы теряете возможность получить рекомендации. Работодатель говорит о вас плохо.",
+                        feedback: "⚠️ <strong>Уход без борьбы не меняет систему.</strong> Нужно зафиксировать нарушения и обратиться за помощью.",
+                        shield: "legal",
+                        shieldValue: 3
+                    },
+                    {
+                        emoji: "🟢",
+                        title: "Записать разговор → обратиться в инспекцию труда",
+                        description: "Задокументирую нарушения и сообщу в контролирующие органы",
+                        type: "green",
+                        points: 10,
+                        consequence: "Инспекция проводит проверку. Вам предлагают постоянную работу с нормальными условиями.",
+                        feedback: "✅ <strong>Блестяще! Вы защитили свои права и помогли другим.</strong> Инспекция труда — ваш защитник.",
+                        shield: "legal",
+                        shieldValue: 5
+                    }
+                ]
+            }
+        ];
+
+        // Конспект для теоретического модуля
+        const theoryContent = [
+            {
+                section: "Раздел 1: Цифровая безопасность",
+                points: [
+                    "🔐 <strong>Фишинг</strong> — мошенничество с целью получения личных данных через поддельные сообщения.",
+                    "📱 <strong>Цифровой след</strong> — вся информация о вас в интернете, которую невозможно удалить.",
+                    "📞 <strong>Проверка источника</strong> — всегда звоните по официальным телефонам с сайта организации.",
+                    "🚫 <strong>Личные документы</strong> никогда не отправляются в мессенджерах."
+                ]
+            },
+            {
+                section: "Раздел 2: Социальное давление",
+                points: [
+                    "⚠️ <strong>Опасные челленджи</strong> — трюки, которые могут причинить вред здоровью.",
+                    "👍 <strong>Вирусно ≠ безопасно</strong> — популярность в соцсетях не оправдывает риск для жизни.",
+                    "🎥 <strong>Альтернатива</strong> — создавайте полезный контент вместо участия в опасных активностях."
+                ]
+            },
+            {
+                section: "Раздел 3: Личная безопасность",
+                points: [
+                    "👤 <strong>Онлайн-знакомства</strong>: 76% «подростков» в сети — взрослые.",
+                    "📍 <strong>Правило встречи</strong>: видеозвонок до встречи, публичное место, сопровождение.",
+                    "🎫 <strong>Школьный билет</strong> — способ проверить возраст собеседника."
+                ]
+            },
+            {
+                section: "Раздел 4: Финансовая грамотность",
+                points: [
+                    "💸 <strong>Схемы быстрого обогащения</strong> — всегда мошенничество.",
+                    "🚓 <strong>Перевод денег незнакомцам</strong> — соучастие в отмывании средств.",
+                    "📋 <strong>Роспотребнадзор</strong> — орган для жалоб на финансовых мошенников."
+                ]
+            },
+            {
+                section: "Раздел 5: Психологическая устойчивость",
+                points: [
+                    "😰 <strong>Экзаменационный стресс</strong> — нормальное явление, требует правильного управления.",
+                    "⚖️ <strong>Покупка ответов ЕГЭ</strong> — уголовная статья (327 УК РФ), аннулирование результатов.",
+                    "📞 <strong>Психологическая помощь</strong> — школьный психолог, телефон доверия 8-800-2000-122."
+                ]
+            },
+            {
+                section: "Раздел 6: Городская безопасность",
+                points: [
+                    "🚖 <strong>Ночное такси</strong> — только через приложение с отслеживанием маршрута.",
+                    "⏱️ <strong>Правило 3-х минут</strong> — если машина не приехала за 3 минуты, отменяйте заказ.",
+                    "🏪 <strong>Безопасная зона</strong> — магазин, аптека, банк с охраной."
+                ]
+            },
+            {
+                section: "Раздел 7: Экологическая ответственность",
+                points: [
+                    "🌲 <strong>Заповедные территории</strong> — особый правовой статус, штраф до 500 000 ₽.",
+                    "👣 <strong>Экологический след</strong> — влияние человека на природу.",
+                    "🤲 <strong>Волонтерство</strong> — законный способ помочь природе."
+                ]
+            },
+            {
+                section: "Раздел 8: Безопасность на мероприятиях",
+                points: [
+                    "👥 <strong>Давка (крауд-кранш)</strong> — основная причина травм на массовых мероприятиях.",
+                    "🗺️ <strong>План эвакуации</strong> — всегда изучайте при входе.",
+                    "🦺 <strong>Спасатели и охрана</strong> — их можно узнать по униформе и бейджам."
+                ]
+            },
+            {
+                section: "Раздел 9: Кибербуллинг",
+                points: [
+                    "💻 <strong>Кибербуллинг</strong> — травля в цифровом пространстве, статья 5.61 КоАП РФ.",
+                    "📸 <strong>Доказательства</strong> — скриншоты, видео, логи переписки.",
+                    "📝 <strong>Заявление в полицию</strong> — пишется в свободной форме с приложением доказательств."
+                ]
+            },
+            {
+                section: "Раздел 10: Трудовые права",
+                points: [
+                    "📄 <strong>Трудовой договор</strong> — обязателен даже для стажировки.",
+                    "⏰ <strong>Норма рабочего времени для подростков</strong> — не более 24 часов в неделю.",
+                    "🏛️ <strong>Инспекция труда</strong> — орган для защиты трудовых прав."
+                ]
+            }
+        ];
+
+        // Банк вопросов для тестирующего модуля (20 вопросов)
+        const tasksBank = [
+            // Single Choice (6 вопросов)
+            {
+                id: 1,
+                type: "single",
+                question: "Что такое фишинг в контексте цифровой безопасности?",
+                options: [
+                    "Вид спортивной рыбалки",
+                    "Мошенничество для получения личных данных через поддельные сообщения",
+                    "Способ заработка в интернете",
+                    "Программа для защиты компьютера"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Фишинг — это вид интернет-мошенничества, когда злоумышленник притворяется официальным лицом, чтобы получить ваши личные данные. Всегда проверяйте отправителя!"
+            },
+            {
+                id: 2,
+                type: "single",
+                question: "Сколько процентов «подростков» в онлайн-знакомствах на самом деле являются взрослыми?",
+                options: [
+                    "25%",
+                    "42%",
+                    "76%",
+                    "91%"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "Согласно исследованиям, 76% аккаунтов, представляющихся подростками в соцсетях, принадлежат взрослым. Всегда проверяйте возраст собеседника!"
+            },
+            {
+                id: 3,
+                type: "single",
+                question: "Какой максимальный штраф за вынос природных материалов из заповедника?",
+                options: [
+                    "5 000 ₽",
+                    "50 000 ₽",
+                    "250 000 ₽",
+                    "500 000 ₽"
+                ],
+                correct: 3,
+                points: 10,
+                explanation: "За нарушение правил в заповедных зонах можно получить штраф до 500 000 ₽. Заповедники имеют особый правовой статус."
+            },
+            {
+                id: 4,
+                type: "single",
+                question: "Сколько часов в неделю может работать подросток 16 лет по закону?",
+                options: [
+                    "Не более 12 часов",
+                    "Не более 24 часов",
+                    "Не более 36 часов",
+                    "Не более 40 часов"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Согласно Трудовому кодексу РФ, подростки 14-16 лет могут работать не более 24 часов в неделю. Это защищает их здоровье."
+            },
+            {
+                id: 5,
+                type: "single",
+                question: "Что следует сделать ПЕРВЫМ при обнаружении кибербуллинга?",
+                options: [
+                    "Удалить аккаунт",
+                    "Оскорбить в ответ",
+                    "Собрать доказательства (скриншоты)",
+                    "Сообщить взрослым (родителям, учителю)"
+                ],
+                correct: 3,
+                points: 10,
+                explanation: "Первым делом нужно сообщить взрослым — родителям или учителю. Они помогут правильно действовать в ситуации травли."
+            },
+            {
+                id: 6,
+                type: "single",
+                question: "Какой орган отвечает за защиту трудовых прав подростков?",
+                options: [
+                    "Полиция",
+                    "Роспотребнадзор",
+                    "Инспекция труда",
+                    "Суд"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "Инспекция труда — специальный государственный орган, который защищает права работников, в том числе подростков."
+            },
+            
+            // Multiple Choice (5 вопросов)
+            {
+                id: 7,
+                type: "multiple",
+                question: "Какие действия НЕОБХОДИМО предпринять при встрече с онлайн-знакомым? (выберите 3)",
+                options: [
+                    "Требовать видеозвонок до встречи",
+                    "Встречаться наедине в уединенном месте",
+                    "Сообщить родителям о месте и времени встречи",
+                    "Взять с собой друга или подругу",
+                    "Отправить ему свой домашний адрес"
+                ],
+                correct: [0, 2, 3],
+                points: 15,
+                explanation: "Безопасная встреча требует: 1) проверки личности через видеозвонок, 2) информирования родителей, 3) сопровождения. Никогда не сообщайте домашний адрес!"
+            },
+            {
+                id: 8,
+                type: "multiple",
+                question: "Какие признаки указывают на финансовое мошенничество? (выберите 3)",
+                options: [
+                    "Обещание быстрого обогащения",
+                    "Требование перевода денег на «гарантийный депозит»",
+                    "Наличие официального сайта компании",
+                    "Отсутствие юридического адреса",
+                    "Предоставление реальных контактов для проверки"
+                ],
+                correct: [0, 1, 3],
+                points: 15,
+                explanation: "Признаки мошенничества: 1) обещание быстрых денег, 2) требование перевода денег вперед, 3) отсутствие официальных реквизитов. Всегда проверяйте компании!"
+            },
+            {
+                id: 9,
+                type: "multiple",
+                question: "Что делать при обнаружении фишингового сообщения? (выберите 3)",
+                options: [
+                    "Перейти по ссылке из сообщения",
+                    "Позвонить по официальному телефону организации",
+                    "Удалить сообщение",
+                    "Сообщить в ИТ-службу организации",
+                    "Отправить запрошенные данные"
+                ],
+                correct: [1, 2, 3],
+                points: 15,
+                explanation: "При фишинге: 1) звоните по официальным телефонам для проверки, 2) удаляйте сообщение, 3) сообщайте в ИТ-службу. Никогда не переходите по ссылкам и не отправляйте данные!"
+            },
+            {
+                id: 10,
+                type: "multiple",
+                question: "Какие меры безопасности важны при использовании такси ночью? (выберите 3)",
+                options: [
+                    "Садиться в первую подъехавшую машину",
+                    "Использовать только официальные приложения",
+                    "Сообщать друзьям маршрут и номер машины",
+                    "Садиться на переднее сиденье",
+                    "Выбирать машины без опознавательных знаков такси"
+                ],
+                correct: [1, 2, 4],
+                points: 15,
+                explanation: "Безопасность в такси: 1) только официальные приложения, 2) информирование друзей, 3) заднее сиденье. Не садитесь в машины без знаков такси!"
+            },
+            {
+                id: 11,
+                type: "multiple",
+                question: "Какие права имеет подросток на стажировке? (выберите 3)",
+                options: [
+                    "Работать более 40 часов в неделю",
+                    "Получать зарплату согласно договору",
+                    "Иметь перерывы на обед",
+                    "Работать без трудового договора",
+                    "Иметь выходные дни"
+                ],
+                correct: [1, 2, 4],
+                points: 15,
+                explanation: "Права подростка: 1) зарплата по договору, 2) перерывы на обед, 3) выходные дни. Трудовой договор обязателен, а рабочая неделя — не более 24 часов."
+            },
+            
+            // Input (4 вопроса)
+            {
+                id: 12,
+                type: "input",
+                question: "Какой номер телефона доверия для детей и подростков? (формат: 8-800-xxx-xx-xx)",
+                correct: ["8-800-2000-122", "88002000122"],
+                points: 10,
+                explanation: "Верно! 8-800-2000-122 — бесплатный всероссийский телефон доверия для детей, подростков и их родителей. Работает круглосуточно."
+            },
+            {
+                id: 13,
+                type: "input",
+                question: "Какая статья УК РФ предусмотрена за покупку ответов ЕГЭ?",
+                correct: ["327", "327 статья", "статья 327"],
+                points: 10,
+                explanation: "Правильно! Статья 327 УК РФ «Подделка документов». Покупка ответов ЕГЭ может привести к уголовной ответственности."
+            },
+            {
+                id: 14,
+                type: "input",
+                question: "Как называется травля в цифровом пространстве?",
+                correct: ["кибербуллинг", "кибербулинг", "кибер-буллинг"],
+                points: 10,
+                explanation: "Да, это кибербуллинг. Это преступление, за которое предусмотрена ответственность по статье 5.61 КоАП РФ."
+            },
+            {
+                id: 15,
+                type: "input",
+                question: "Какой орган нужно информировать о финансовых мошенничествах?",
+                correct: ["Роспотребнадзор", "роспотребнадзор"],
+                points: 10,
+                explanation: "Верно! Роспотребнадзор принимает жалобы на финансовых мошенников и проводит проверки."
+            },
+            
+            // Ordering (3 вопроса)
+            {
+                id: 16,
+                type: "ordering",
+                question: "Расставьте в правильном порядке действия при обнаружении кибербуллинга:",
+                items: [
+                    "Собрать доказательства (скриншоты, логи)",
+                    "Написать заявление в полицию",
+                    "Сообщить родителям или учителю",
+                    "Заблокировать обидчика"
+                ],
+                correctOrder: [2, 0, 3, 1],
+                points: 20,
+                explanation: "Правильный порядок: 1) Сообщить взрослым, 2) Собрать доказательства, 3) Заблокировать, 4) Писать заявление. Это обеспечивает вашу безопасность и сохранность доказательств."
+            },
+            {
+                id: 17,
+                type: "ordering",
+                question: "Расставьте этапы безопасной встречи с онлайн-знакомым:",
+                items: [
+                    "Встретиться в публичном месте",
+                    "Требовать видеозвонок",
+                    "Взять с собой друга",
+                    "Сообщить родителям о встрече"
+                ],
+                correctOrder: [1, 3, 0, 2],
+                points: 20,
+                explanation: "Правильный порядок: 1) Видеозвонок для проверки, 2) Сообщить родителям, 3) Публичное место, 4) Сопровождение друга. Так вы минимизируете риски."
+            },
+            {
+                id: 18,
+                type: "ordering",
+                question: "Расставьте шаги проверки подозрительного сообщения от «администрации школы»:",
+                items: [
+                    "Позвонить по телефону с официального сайта школы",
+                    "Удалить подозрительное сообщение",
+                    "Зайти на официальный сайт школы",
+                    "Сообщить в ИТ-службу школы"
+                ],
+                correctOrder: [2, 0, 3, 1],
+                points: 20,
+                explanation: "Правильный порядок: 1) Зайти на сайт, 2) Позвонить по официальному телефону, 3) Сообщить в ИТ-службу, 4) Удалить сообщение. Так вы проверите информацию и предупредите других."
+            },
+            
+            // True/False (2 вопроса)
+            {
+                id: 19,
+                type: "true_false",
+                question: "Подросток 16 лет может официально работать не более 24 часов в неделю.",
+                correct: true,
+                points: 5,
+                explanation: "Верно! Согласно Трудовому кодексу РФ, подростки 14-16 лет могут работать не более 24 часов в неделю. Это защищает их здоровье и право на образование."
+            },
+            {
+                id: 20,
+                type: "true_false",
+                question: "Фишинг — это законный способ сбора информации для маркетинга.",
+                correct: false,
+                points: 5,
+                explanation: "Неверно! Фишинг — это мошенничество, когда злоумышленник притворяется официальным лицом, чтобы получить личные данные. Это преступление."
+            }
+        ];
+
+        // Утилитарные функции
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Функция для обновления прогресса
+        function updateProgress() {
+            // Расчет прогресса игры
+            const completedCases = state.gameCompleted.filter(Boolean).length;
+            const gameProgress = (completedCases / 10) * 50; // 50% за игру
+            
+            // Расчет прогресса теста
+            const testProgress = state.testCompleted ? 50 : 0; // 50% за тест
+            
+            const totalProgress = gameProgress + testProgress;
+            
+            // Обновление индикатора прогресса
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            progressFill.style.width = `${totalProgress}%`;
+            progressText.textContent = `${Math.round(totalProgress)}% завершено`;
+            
+            // Обновление щитов
+            document.getElementById('shieldCyber').textContent = state.shields.cybersecurity;
+            document.getElementById('shieldPsycho').textContent = state.shields.psychology;
+            document.getElementById('shieldLegal').textContent = state.shields.legal;
+            document.getElementById('shieldEco').textContent = state.shields.ecology;
+            document.getElementById('shieldSocial').textContent = state.shields.social;
+        }
+
+        // Функция для отображения кейса
+        function renderCase(caseIndex) {
+            const caseData = casesData[caseIndex];
+            const gameContainer = document.getElementById('gameContainer');
+            
+            let choicesHTML = '';
+            caseData.choices.forEach((choice, index) => {
+                choicesHTML += `
+                    <div class="choice-card ${choice.type}" data-choice="${index}">
+                        <div class="choice-emoji">${choice.emoji}</div>
+                        <div class="choice-title">${escapeHtml(choice.title)}</div>
+                        <div class="choice-desc">${escapeHtml(choice.description)}</div>
+                    </div>
+                `;
+            });
+            
+            gameContainer.innerHTML = `
+                <div class="case-container">
+                    <div class="case-header">
+                        <div class="case-number">${caseData.id}</div>
+                        <div>
+                            <h3>${escapeHtml(caseData.title)}</h3>
+                            <div class="case-tags">
+                                <span class="case-tag">🏷️ ${escapeHtml(caseData.theme)}</span>
+                                <span class="case-tag">💡 ${escapeHtml(caseData.goal)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scenario">
+                        <h4>Ситуация:</h4>
+                        <p>${caseData.scenario}</p>
+                    </div>
+                    
+                    <h4>Ваши действия:</h4>
+                    <div class="choice-cards">
+                        ${choicesHTML}
+                    </div>
+                    
+                    <div id="consequence-${caseData.id}" class="consequence"></div>
+                </div>
+            `;
+            
+            // Добавляем обработчики для выбора
+            document.querySelectorAll('.choice-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const choiceIndex = parseInt(this.dataset.choice);
+                    handleChoice(caseIndex, choiceIndex);
+                });
+            });
+            
+            // Показываем последствие, если выбор уже сделан
+            if (state.gameCompleted[caseIndex]) {
+                const lastChoiceIndex = state.gameScores[caseIndex] === 0 ? 0 : 
+                                      state.gameScores[caseIndex] === caseData.choices[1].points ? 1 : 2;
+                showConsequence(caseIndex, lastChoiceIndex);
+            }
+            
+            // Обновляем кнопки навигации
+            updateNavigationButtons();
+        }
+
+        // Обработка выбора в кейсе
+        function handleChoice(caseIndex, choiceIndex) {
+            const caseData = casesData[caseIndex];
+            const choice = caseData.choices[choiceIndex];
+            
+            // Сохраняем результат
+            state.gameScores[caseIndex] = choice.points;
+            state.gameCompleted[caseIndex] = true;
+            
+            // Обновляем щиты
+            state.shields[choice.shield] += choice.shieldValue;
+            
+            // Показываем последствие
+            showConsequence(caseIndex, choiceIndex);
+            
+            // Обновляем прогресс
+            updateProgress();
+            
+            // Если это последний кейс, показываем сообщение
+            if (caseIndex === 9) {
+                setTimeout(() => {
+                    alert('🎉 Поздравляем! Вы завершили все кейсы ролевой игры! Теперь перейдите в раздел "Проверка знаний", чтобы закрепить материал.');
+                }, 1000);
+            }
+        }
+
+        // Показать последствие выбора
+        function showConsequence(caseIndex, choiceIndex) {
+            const caseData = casesData[caseIndex];
+            const choice = caseData.choices[choiceIndex];
+            const consequenceDiv = document.getElementById(`consequence-${caseData.id}`);
+            
+            consequenceDiv.className = `consequence ${choice.type} show`;
+            consequenceDiv.innerHTML = `
+                <h4>${choice.emoji} Последствие:</h4>
+                <p><strong>${escapeHtml(choice.consequence)}</strong></p>
+                <p>${choice.feedback}</p>
+                <p>Вы получили <strong>${choice.points} баллов</strong> за этот выбор.</p>
+            `;
+            
+            // Прокручиваем к последствию
+            consequenceDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Обновление кнопок навигации
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevCase');
+            const nextBtn = document.getElementById('nextCase');
+            
+            prevBtn.disabled = state.currentCase === 0;
+            
+            if (state.currentCase === 9) {
+                nextBtn.textContent = 'Завершить игру';
+                nextBtn.classList.remove('btn-primary');
+                nextBtn.classList.add('btn-secondary');
+            } else {
+                nextBtn.textContent = 'Далее →';
+                nextBtn.classList.remove('btn-secondary');
+                nextBtn.classList.add('btn-primary');
+            }
+        }
+
+        // Функция для отображения теоретического материала
+        function renderTheory() {
+            const theoryContainer = document.getElementById('theoryContent');
+            let theoryHTML = '';
+            
+            theoryContent.forEach(section => {
+                theoryHTML += `
+                    <div class="theory-section">
+                        <h3>${section.section}</h3>
+                        ${section.points.map(point => `<div class="theory-point">${point}</div>`).join('')}
+                    </div>
+                `;
+            });
+            
+            theoryContainer.innerHTML = theoryHTML;
+        }
+
+        // Функция для выбора случайных вопросов
+        function selectRandomTasks(tasksBank, min = 8, max = 10) {
+            // Определяем количество вопросов
+            const questionCount = Math.floor(Math.random() * (max - min + 1)) + min;
+            
+            // Гарантируем хотя бы один вопрос каждого типа
+            const questionTypes = ['single', 'multiple', 'input', 'ordering', 'true_false'];
+            const selectedTasks = [];
+            const remainingTasks = [...tasksBank];
+            
+            // Собираем по одному вопросу каждого типа
+            questionTypes.forEach(type => {
+                const tasksOfType = remainingTasks.filter(task => task.type === type);
+                if (tasksOfType.length > 0) {
+                    const randomIndex = Math.floor(Math.random() * tasksOfType.length);
+                    selectedTasks.push(tasksOfType[randomIndex]);
+                    
+                    // Удаляем выбранный вопрос
+                    const indexInRemaining = remainingTasks.indexOf(tasksOfType[randomIndex]);
+                    remainingTasks.splice(indexInRemaining, 1);
+                }
+            });
+            
+            // Если набрали меньше нужного количества, добавляем случайные вопросы
+            if (selectedTasks.length < questionCount) {
+                // Перемешиваем оставшиеся вопросы
+                for (let i = remainingTasks.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [remainingTasks[i], remainingTasks[j]] = [remainingTasks[j], remainingTasks[i]];
+                }
+                
+                // Добавляем нужное количество
+                const needed = questionCount - selectedTasks.length;
+                selectedTasks.push(...remainingTasks.slice(0, needed));
+            }
+            
+            // Перемешиваем итоговый массив
+            for (let i = selectedTasks.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [selectedTasks[i], selectedTasks[j]] = [selectedTasks[j], selectedTasks[i]];
+            }
+            
+            // Добавляем displayId для отображения
+            selectedTasks.forEach((task, index) => {
+                task.displayId = index + 1;
+            });
+            
+            return selectedTasks;
+        }
+
+        // Функция для отображения теста
+        function renderTest() {
+            const testContainer = document.getElementById('testContainer');
+            
+            // Выбираем случайные вопросы
+            const selectedTasks = selectRandomTasks(tasksBank, 8, 10);
+            state.currentTestTasks = selectedTasks;
+            state.testAnswers = {};
+            
+            let testHTML = '';
+            
+            selectedTasks.forEach((task, index) => {
+                let taskHTML = '';
+                const taskId = `task-${task.id}`;
+                
+                if (task.type === 'single') {
+                    taskHTML = `
+                        <div class="options-container">
+                            ${task.options.map((option, optIndex) => `
+                                <div class="option" data-task-id="${task.id}" data-option="${optIndex}">
+                                    ${escapeHtml(option)}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (task.type === 'multiple') {
+                    taskHTML = `
+                        <div class="options-container">
+                            ${task.options.map((option, optIndex) => `
+                                <div class="option" data-task-id="${task.id}" data-option="${optIndex}">
+                                    ${escapeHtml(option)}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (task.type === 'input') {
+                    taskHTML = `
+                        <input type="text" class="input-answer" data-task-id="${task.id}" placeholder="Введите ваш ответ">
+                    `;
+                } else if (task.type === 'ordering') {
+                    // Создаем перемешанный порядок
+                    const shuffledIndices = shuffleOrderingTask(task);
+                    task.shuffledOrder = shuffledIndices;
+                    
+                    taskHTML = `
+                        <div class="ordering-container" data-task-id="${task.id}">
+                            ${shuffledIndices.map((itemIndex, position) => `
+                                <div class="ordering-item" data-original-index="${itemIndex}">
+                                    <div class="order-number">${position + 1}</div>
+                                    <div class="order-text">${escapeHtml(task.items[itemIndex])}</div>
+                                    <div class="order-controls">
+                                        <button type="button" class="move-btn up" ${position === 0 ? 'disabled' : ''} title="Поднять выше">↑</button>
+                                        <button type="button" class="move-btn down" ${position === shuffledIndices.length - 1 ? 'disabled' : ''} title="Опустить ниже">↓</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (task.type === 'true_false') {
+                    taskHTML = `
+                        <div class="true-false-container">
+                            <button type="button" class="true-false-btn true-btn" data-task-id="${task.id}" data-answer="true">Верно</button>
+                            <button type="button" class="true-false-btn false-btn" data-task-id="${task.id}" data-answer="false">Неверно</button>
+                        </div>
+                    `;
+                }
+                
+                testHTML += `
+                    <div class="task-card" data-task-id="${task.id}" id="${taskId}">
+                        <div class="task-header">
+                            <h4>Вопрос ${task.displayId}: ${escapeHtml(task.question)}</h4>
+                            <span class="task-type">
+                                ${task.type === 'single' ? 'Одиночный выбор' : 
+                                  task.type === 'multiple' ? 'Множественный выбор' :
+                                  task.type === 'input' ? 'Текстовый ввод' :
+                                  task.type === 'ordering' ? 'Упорядочивание' : 'Верно/Неверно'}
+                            </span>
+                        </div>
+                        ${taskHTML}
+                        <div class="explanation" id="explanation-${task.id}"></div>
+                    </div>
+                `;
+            });
+            
+            testContainer.innerHTML = testHTML;
+            
+            // Инициализируем обработчики для вопросов
+            initTestHandlers();
+            
+            // Показываем кнопку проверки
+            document.getElementById('checkTest').disabled = false;
+        }
+
+        // Перемешивание для ordering задач
+        function shuffleOrderingTask(task) {
+            if (!task.items || task.items.length <= 1) {
+                return task.correctOrder ? [...task.correctOrder] : [0];
+            }
+            
+            const indices = Array.from({length: task.items.length}, (_, i) => i);
+            let shuffled = [...indices];
+            let attempts = 0;
+            const maxAttempts = 100;
+            
+            do {
+                // Алгоритм Фишера-Йетса
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                attempts++;
+            } while (
+                task.correctOrder && 
+                JSON.stringify(shuffled) === JSON.stringify(task.correctOrder) && 
+                attempts < maxAttempts
+            );
+            
+            return shuffled;
+        }
+
+        // Инициализация обработчиков для теста
+        function initTestHandlers() {
+            // Обработчики для single и multiple choice
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const taskId = parseInt(this.dataset.taskId);
+                    const optionIndex = parseInt(this.dataset.option);
+                    const task = state.currentTestTasks.find(t => t.id === taskId);
+                    
+                    if (task.type === 'single') {
+                        // Снимаем выделение с других вариантов
+                        document.querySelectorAll(`.option[data-task-id="${taskId}"]`).forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        
+                        // Выделяем выбранный вариант
+                        this.classList.add('selected');
+                        
+                        // Сохраняем ответ
+                        state.testAnswers[taskId] = [optionIndex];
+                    } else if (task.type === 'multiple') {
+                        // Переключаем выделение
+                        this.classList.toggle('selected');
+                        
+                        // Собираем все выбранные варианты
+                        const selectedOptions = Array.from(document.querySelectorAll(`.option[data-task-id="${taskId}"].selected`))
+                            .map(opt => parseInt(opt.dataset.option));
+                        
+                        // Сохраняем ответ
+                        state.testAnswers[taskId] = selectedOptions;
+                    }
+                    
+                    // Проверяем, все ли вопросы отвечены
+                    checkAllAnswers();
+                });
+            });
+            
+            // Обработчики для input
+            document.querySelectorAll('.input-answer').forEach(input => {
+                input.addEventListener('input', function() {
+                    const taskId = parseInt(this.dataset.taskId);
+                    const answer = this.value.trim();
+                    
+                    // Сохраняем ответ
+                    state.testAnswers[taskId] = answer;
+                    
+                    // Проверяем, все ли вопросы отвечены
+                    checkAllAnswers();
+                });
+            });
+            
+            // Обработчики для ordering
+            document.querySelectorAll('.ordering-container').forEach(container => {
+                const taskId = parseInt(container.dataset.taskId);
+                
+                // Инициализация порядка
+                const items = container.querySelectorAll('.ordering-item');
+                const currentOrder = Array.from(items).map(item => parseInt(item.dataset.originalIndex));
+                state.testAnswers[taskId] = currentOrder;
+                
+                // Обработчики для кнопок перемещения
+                container.addEventListener('click', function(e) {
+                    const moveBtn = e.target.closest('.move-btn');
+                    if (!moveBtn || moveBtn.disabled) return;
+
+                    const item = moveBtn.closest('.ordering-item');
+                    const items = Array.from(container.children);
+                    const currentIndex = items.indexOf(item);
+                    const direction = moveBtn.classList.contains('up') ? -1 : 1;
+                    const newIndex = currentIndex + direction;
+
+                    // Проверка границ
+                    if (newIndex >= 0 && newIndex < items.length) {
+                        moveOrderingItem(container, currentIndex, newIndex, taskId);
+                    }
+                });
+            });
+            
+            // Обработчики для true/false
+            document.querySelectorAll('.true-false-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const taskId = parseInt(this.dataset.taskId);
+                    const answer = this.dataset.answer === 'true';
+                    
+                    // Снимаем выделение с другой кнопки
+                    document.querySelectorAll(`.true-false-btn[data-task-id="${taskId}"]`).forEach(b => {
+                        b.classList.remove('selected');
+                    });
+                    
+                    // Выделяем выбранную кнопку
+                    this.classList.add('selected');
+                    
+                    // Сохраняем ответ
+                    state.testAnswers[taskId] = answer;
+                    
+                    // Проверяем, все ли вопросы отвечены
+                    checkAllAnswers();
+                });
+            });
+        }
+
+        // Перемещение элемента в ordering
+        function moveOrderingItem(container, fromIndex, toIndex, taskId) {
+            const items = Array.from(container.children);
+            
+            // Получаем текущий порядок из data-атрибутов
+            const currentOrder = items.map(item => 
+                parseInt(item.dataset.originalIndex)
+            );
+            
+            // Меняем местами элементы в массиве
+            const temp = currentOrder[fromIndex];
+            currentOrder.splice(fromIndex, 1);
+            currentOrder.splice(toIndex, 0, temp);
+            
+            // Перестраиваем DOM в новом порядке
+            rebuildOrderingDOM(container, currentOrder, taskId);
+            
+            // Сохраняем ответ
+            state.testAnswers[taskId] = currentOrder;
+            
+            // Проверяем, все ли вопросы отвечены
+            checkAllAnswers();
+        }
+
+        // Перестроение DOM для ordering
+        function rebuildOrderingDOM(container, newOrder, taskId) {
+            const task = state.currentTestTasks.find(t => t.id === taskId);
+            
+            if (!task) return;
+            
+            // Сохраняем текущее состояние контейнера
+            const parent = container.parentNode;
+            const newContainer = document.createElement('div');
+            newContainer.className = 'ordering-container';
+            newContainer.dataset.taskId = taskId;
+            
+            // Создаем элементы в новом порядке
+            newOrder.forEach((itemIndex, position) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'ordering-item';
+                itemDiv.dataset.originalIndex = itemIndex;
+                
+                itemDiv.innerHTML = `
+                    <div class="order-number">${position + 1}</div>
+                    <div class="order-text">${escapeHtml(task.items[itemIndex])}</div>
+                    <div class="order-controls">
+                        <button type="button" class="move-btn up" 
+                                ${position === 0 ? 'disabled' : ''}
+                                title="Поднять выше">
+                            ↑
+                        </button>
+                        <button type="button" class="move-btn down"
+                                ${position === newOrder.length - 1 ? 'disabled' : ''}
+                                title="Опустить ниже">
+                            ↓
+                        </button>
+                    </div>
+                `;
+                
+                newContainer.appendChild(itemDiv);
+            });
+            
+            // Заменяем старый контейнер на новый
+            parent.replaceChild(newContainer, container);
+            
+            // Добавляем обработчики для нового контейнера
+            newContainer.addEventListener('click', function(e) {
+                const moveBtn = e.target.closest('.move-btn');
+                if (!moveBtn || moveBtn.disabled) return;
+
+                const item = moveBtn.closest('.ordering-item');
+                const items = Array.from(newContainer.children);
+                const currentIndex = items.indexOf(item);
+                const direction = moveBtn.classList.contains('up') ? -1 : 1;
+                const newIndex = currentIndex + direction;
+
+                // Проверка границ
+                if (newIndex >= 0 && newIndex < items.length) {
+                    moveOrderingItem(newContainer, currentIndex, newIndex, taskId);
+                }
+            });
+        }
+
+        // Проверка, все ли вопросы отвечены
+        function checkAllAnswers() {
+            const allTasks = state.currentTestTasks;
+            const allAnswered = allTasks.every(task => {
+                const answer = state.testAnswers[task.id];
+                if (task.type === 'multiple') {
+                    return answer && answer.length > 0;
+                } else if (task.type === 'input') {
+                    return answer && answer.trim() !== '';
+                } else {
+                    return answer !== undefined;
+                }
+            });
+            
+            document.getElementById('checkTest').disabled = !allAnswered;
+            return allAnswered;
+        }
+
+        // Проверка результатов теста
+        function checkTestResults() {
+            let totalScore = 0;
+            let maxScore = 0;
+            
+            state.currentTestTasks.forEach(task => {
+                maxScore += task.points;
+                
+                const userAnswer = state.testAnswers[task.id];
+                let isCorrect = false;
+                
+                if (task.type === 'single') {
+                    isCorrect = userAnswer && userAnswer.length === 1 && userAnswer[0] === task.correct;
+                } else if (task.type === 'multiple') {
+                    if (userAnswer && userAnswer.length === task.correct.length) {
+                        isCorrect = task.correct.every(c => userAnswer.includes(c)) && 
+                                    userAnswer.every(u => task.correct.includes(u));
+                    }
+                } else if (task.type === 'input') {
+                    isCorrect = task.correct.some(correctAnswer => 
+                        userAnswer && userAnswer.toLowerCase() === correctAnswer.toLowerCase()
+                    );
+                } else if (task.type === 'ordering') {
+                    isCorrect = JSON.stringify(userAnswer) === JSON.stringify(task.correctOrder);
+                } else if (task.type === 'true_false') {
+                    isCorrect = userAnswer === task.correct;
+                }
+                
+                // Показываем объяснение
+                const explanationDiv = document.getElementById(`explanation-${task.id}`);
+                explanationDiv.className = 'explanation show';
+                explanationDiv.innerHTML = `<strong>${isCorrect ? '✅ Верно!' : '❌ Неверно'}</strong><br>${task.explanation}`;
+                
+                // Подсветка правильных/неправильных ответов
+                highlightAnswers(task, userAnswer, isCorrect);
+                
+                // Добавляем баллы
+                if (isCorrect) {
+                    totalScore += task.points;
+                }
+            });
+            
+            // Сохраняем результат теста
+            state.testScore = totalScore;
+            state.testCompleted = true;
+            
+            // Обновляем прогресс
+            updateProgress();
+            
+            // Показываем общие результаты
+            showTestResults(totalScore, maxScore);
+        }
+
+        // Подсветка ответов
+        function highlightAnswers(task, userAnswer, isCorrect) {
+            if (task.type === 'single' || task.type === 'multiple') {
+                const options = document.querySelectorAll(`.option[data-task-id="${task.id}"]`);
+                
+                options.forEach((option, index) => {
+                    const isUserAnswer = task.type === 'single' ? 
+                        userAnswer && userAnswer[0] === index : 
+                        userAnswer && userAnswer.includes(index);
+                    
+                    const isCorrectAnswer = task.type === 'single' ? 
+                        task.correct === index : 
+                        task.correct.includes(index);
+                    
+                    if (isUserAnswer && isCorrectAnswer) {
+                        option.classList.add('correct');
+                    } else if (isUserAnswer && !isCorrectAnswer) {
+                        option.classList.add('incorrect');
+                    } else if (!isUserAnswer && isCorrectAnswer) {
+                        option.classList.add('correct');
+                    }
+                });
+            } else if (task.type === 'true_false') {
+                const buttons = document.querySelectorAll(`.true-false-btn[data-task-id="${task.id}"]`);
+                
+                buttons.forEach(btn => {
+                    const btnAnswer = btn.dataset.answer === 'true';
+                    
+                    if (btnAnswer === task.correct) {
+                        btn.classList.add('correct');
+                    } else if (btnAnswer === userAnswer && !isCorrect) {
+                        btn.classList.add('incorrect');
+                    }
+                });
+            }
+        }
+
+        // Показать результаты теста
+        function showTestResults(score, maxScore) {
+            const percentage = Math.round((score / maxScore) * 100);
+            let level = '';
+            let levelClass = '';
+            
+            if (percentage >= 80) {
+                level = 'Эксперт';
+                levelClass = 'score-high';
+            } else if (percentage >= 60) {
+                level = 'Знаток';
+                levelClass = 'score-medium';
+            } else {
+                level = 'Новичок';
+                levelClass = 'score-low';
+            }
+            
+            const resultsHTML = `
+                <h3>Результаты тестирования</h3>
+                <div class="score-circle ${levelClass}">
+                    ${percentage}%
+                </div>
+                <h4>Вы набрали ${score} из ${maxScore} баллов</h4>
+                <p><strong>Уровень:</strong> ${level}</p>
+                <p>${percentage >= 80 ? 
+                    '🎉 Отличный результат! Вы отлично усвоили материал.' : 
+                    percentage >= 60 ? 
+                    '👍 Хороший результат! Вы хорошо разбираетесь в теме.' : 
+                    '📚 Есть над чем поработать. Рекомендуем изучить теорию еще раз.'}</p>
+            `;
+            
+            const resultsContainer = document.getElementById('testResults');
+            resultsContainer.innerHTML = resultsHTML;
+            resultsContainer.classList.add('show');
+            
+            // Прокручиваем к результатам
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Показать финальные результаты
+        function showFinalResults() {
+            // Расчет общего балла игры
+            const gameTotal = state.gameScores.reduce((sum, score) => sum + score, 0);
+            const gameMax = 100; // 10 кейсов × 10 баллов
+            const gamePercentage = Math.round((gameTotal / gameMax) * 100);
+            
+            // Расчет общего балла
+            const totalPercentage = Math.round((gamePercentage + (state.testScore / 20)) / 2);
+            
+            let finalLevel = '';
+            let finalColor = '';
+            
+            if (totalPercentage >= 85) {
+                finalLevel = 'Эксперт безопасности';
+                finalColor = 'var(--green-safe)';
+            } else if (totalPercentage >= 70) {
+                finalLevel = 'Знаток безопасности';
+                finalColor = 'var(--orange-warning)';
+            } else if (totalPercentage >= 50) {
+                finalLevel = 'Исследователь безопасности';
+                finalColor = 'var(--blue-accent)';
+            } else {
+                finalLevel = 'Начинающий';
+                finalColor = 'var(--red-risk)';
+            }
+            
+            // Определяем самый сильный щит
+            const shields = state.shields;
+            const maxShield = Object.keys(shields).reduce((a, b) => shields[a] > shields[b] ? a : b);
+            const shieldNames = {
+                cybersecurity: 'Кибербезопасность',
+                psychology: 'Психологическая устойчивость',
+                legal: 'Правовая грамотность',
+                ecology: 'Экологическая ответственность',
+                social: 'Социальная смелость'
+            };
+            
+            const strongestShield = shieldNames[maxShield];
+            
+            const resultsHTML = `
+                <h3><span class="emoji">🏆</span> Ваши итоговые результаты</h3>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-lg); margin: var(--spacing-xl) 0;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h4>Общая статистика</h4>
+                        <div style="font-size: 3rem; font-weight: 700; color: ${finalColor}; text-align: center; margin: var(--spacing-md) 0;">
+                            ${totalPercentage}%
+                        </div>
+                        <p style="text-align: center; font-size: 1.5rem; font-weight: 700;">${finalLevel}</p>
+                        
+                        <div style="margin-top: var(--spacing-lg);">
+                            <p><strong>Ролевая игра:</strong> ${gameTotal} из ${gameMax} баллов (${gamePercentage}%)</p>
+                            <div style="height: 10px; background-color: #e2e8f0; border-radius: 5px; margin: var(--spacing-xs) 0;">
+                                <div style="height: 100%; width: ${gamePercentage}%; background-color: var(--blue-accent); border-radius: 5px;"></div>
+                            </div>
+                            
+                            <p><strong>Тестирование:</strong> ${state.testScore} из 20 баллов</p>
+                            <div style="height: 10px; background-color: #e2e8f0; border-radius: 5px; margin: var(--spacing-xs) 0;">
+                                <div style="height: 100%; width: ${(state.testScore / 20) * 100}%; background-color: var(--green-safe); border-radius: 5px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1; min-width: 300px;">
+                        <h4>Ваши сильные стороны</h4>
+                        <p>Ваш самый сильный щит: <strong>${strongestShield}</strong></p>
+                        
+                        <div style="margin-top: var(--spacing-md);">
+                            <p>🔐 <strong>Кибербезопасность:</strong> ${shields.cybersecurity}/25</p>
+                            <div style="height: 10px; background-color: #e2e8f0; border-radius: 5px; margin: var(--spacing-xs) 0;">
+                                <div style="height: 100%; width: ${(shields.cybersecurity / 25) * 100}%; background-color: #3182CE; border-radius: 5px;"></div>
+                            </div>
+                            
+                            <p>❤️ <strong>Психологическая устойчивость:</strong> ${shields.psychology}/10</p>
+                            <div style="height: 10px; background-color: #e2e8f0; border-radius: 5px; margin: var(--spacing-xs) 0;">
+                                <div style="height: 100%; width: ${(shields.psychology / 10) * 100}%; background-color: #DD6B20; border-radius: 5px;"></div>
+                            </div>
+                            
+                            <p>⚖️ <strong>Правовая грамотность:</strong> ${shields.legal}/30</p>
+                            <div style="height: 10px; background-color: #e2e8f0; border-radius: 5px; margin: var(--spacing-xs) 0;">
+                                <div style="height: 100%; width: ${(shields.legal / 30) * 100}%; background-color: #38A169; border-radius: 5px;"></div>
+                            </div>
+                            
+                            <p>🌱 <strong>Экологическая ответственность:</strong> ${shields.ecology}/5</p>
+                            <div style="height: 10px; background-color: #e2e8f0; border-radius: 5px; margin: var(--spacing-xs) 0;">
+                                <div style="height: 100%; width: ${(shields.ecology / 5) * 100}%; background-color: #319795; border-radius: 5px;"></div>
+                            </div>
+                            
+                            <p>👥 <strong>Социальная смелость:</strong> ${shields.social}/20</p>
+                            <div style="height: 10px; background-color: #e2e8f0; border-radius: 5px; margin: var(--spacing-xs) 0;">
+                                <div style="height: 100%; width: ${(shields.social / 20) * 100}%; background-color: #805AD5; border-radius: 5px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="certificate" id="certificateContent">
+                    <h4 style="text-align: center; color: var(--blue-accent);">СЕРТИФИКАТ</h4>
+                    <p style="text-align: center; font-size: 1.2rem;">о прохождении курса</p>
+                    <h3 style="text-align: center; margin: var(--spacing-lg) 0;">«Безопасный выбор: 10 жизненных испытаний»</h3>
+                    
+                    <p style="text-align: center; font-size: 1.3rem; margin: var(--spacing-xl) 0;">
+                        Настоящий сертификат подтверждает, что<br>
+                        <strong>участник программы</strong><br>
+                        успешно освоил практические навыки безопасности в цифровом и реальном мире
+                    </p>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-top: var(--spacing-xl);">
+                        <div>
+                            <p><strong>Уровень:</strong> ${finalLevel}</p>
+                            <p><strong>Общий результат:</strong> ${totalPercentage}%</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p><strong>Дата:</strong> ${new Date().toLocaleDateString('ru-RU')}</p>
+                            <p><strong>ID сертификата:</strong> ${Math.random().toString(36).substring(2, 10).toUpperCase()}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const finalResults = document.getElementById('finalResults');
+            finalResults.innerHTML = resultsHTML;
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация вкладок
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Снимаем активный класс со всех кнопок
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей кнопке
+                    this.classList.add('active');
+                    
+                    // Скрываем все вкладки
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Показываем выбранную вкладку
+                    const tabId = this.dataset.tab;
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Если выбрана вкладка с результатами, показываем их
+                    if (tabId === 'results') {
+                        showFinalResults();
+                    }
+                });
+            });
+            
+            // Загрузка первого кейса
+            renderCase(state.currentCase);
+            
+            // Загрузка теории
+            renderTheory();
+            
+            // Обработчики для кнопок навигации по кейсам
+            document.getElementById('prevCase').addEventListener('click', function() {
+                if (state.currentCase > 0) {
+                    state.currentCase--;
+                    renderCase(state.currentCase);
+                }
+            });
+            
+            document.getElementById('nextCase').addEventListener('click', function() {
+                if (state.currentCase < 9) {
+                    state.currentCase++;
+                    renderCase(state.currentCase);
+                } else {
+                    // Завершение игры
+                    alert('🎮 Вы завершили ролевую игру! Перейдите в раздел "Проверка знаний", чтобы пройти тест.');
+                    
+                    // Переключаемся на вкладку теста
+                    document.querySelector('.tab-btn[data-tab="test"]').click();
+                }
+            });
+            
+            // Обработчики для теста
+            document.getElementById('startTest').addEventListener('click', function() {
+                renderTest();
+                this.disabled = true;
+                document.getElementById('testInstructions').style.display = 'none';
+            });
+            
+            document.getElementById('checkTest').addEventListener('click', function() {
+                if (checkAllAnswers()) {
+                    checkTestResults();
+                    this.disabled = true;
+                }
+            });
+            
+            // Обработчики для кнопок в разделе результатов
+            document.getElementById('generateCertificate').addEventListener('click', function() {
+                alert('Функция скачивания сертификата будет реализована в полной версии приложения. Ваш сертификат готов!');
+            });
+            
+            document.getElementById('restartGame').addEventListener('click', function() {
+                if (confirm('Вы уверены, что хотите начать заново? Весь прогресс будет сброшен.')) {
+                    // Сброс состояния
+                    state.currentCase = 0;
+                    state.gameScores = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+                    state.gameCompleted = [false, false, false, false, false, false, false, false, false, false];
+                    state.shields = {
+                        cybersecurity: 0,
+                        psychology: 0,
+                        legal: 0,
+                        ecology: 0,
+                        social: 0
+                    };
+                    state.testAnswers = {};
+                    state.testCompleted = false;
+                    state.testScore = 0;
+                    
+                    // Перезагрузка интерфейса
+                    renderCase(0);
+                    updateProgress();
+                    
+                    // Переключение на первую вкладку
+                    document.querySelector('.tab-btn[data-tab="game"]').click();
+                    
+                    alert('Игра сброшена. Вы можете начать заново!');
+                }
+            });
+            
+            // Инициализация прогресса
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
